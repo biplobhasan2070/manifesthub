@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Manifest Hub - Frequently Asked Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #334155;
+        }
+        
+        .faq-question {
+            background: #1e293b;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .faq-answer {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="orbitron text-4xl md:text-5xl font-bold mb-2 glow-text">FREQUENTLY ASKED QUESTIONS</h1>
+            <p class="text-slate-300 text-lg">Everything you need to know about Steam Manifest Hub</p>
+            <div class="flex justify-center mt-6">
+                <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+            </div>
+        </header>
+        
+        <!-- Breadcrumb -->
+        <nav class="mb-8">
+            <ol class="flex items-center text-sm">
+                <li><a href="https://steamtools.pages.dev/" class="text-blue-400 hover:text-blue-300">Home</a></li>
+                <li class="mx-2"><i class="fas fa-chevron-right text-slate-500"></i></li>
+                <li class="text-slate-300">FAQ</li>
+            </ol>
+        </nav>
+        
+        <!-- FAQ Content -->
+        <main class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 md:p-8">
+            <!-- General Questions -->
+            <section class="mb-12">
+                <h2 class="orbitron text-2xl text-blue-400 mb-6 flex items-center">
+                    <i class="fas fa-question-circle mr-3"></i> General Questions
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(1)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>What is Steam Manifest Hub?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-1"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-1">
+                            <p class="text-slate-300">Steam Manifest Hub is a free tool that allows you to generate and download Steam manifest files by AppID. These manifests are essential for downloading games through Steamtools and other Steam-related tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(2)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Is this service free to use?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-2"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-2">
+                            <p class="text-slate-300">Yes, Steam Manifest Hub is completely free. We don't charge for any of our services, including manifest generation, Lua file creation, and multi-source downloads.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(3)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>How do I find my Steam AppID?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-3"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-3">
+                            <p class="text-slate-300 mb-3">There are several ways to find a Steam AppID:</p>
+                            <ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                <li>Check the URL when viewing a game on Steam Store (the number after /app/)</li>
+                                <li>Visit websites like SteamDB.info and search for your game</li>
+                                <li>Check the game's properties in your Steam library</li>
+                                <li>Use Steam's official API (for developers)</li>
+                            </ul>
+                            <p class="text-slate-300 mt-3">Example: For Counter-Strike: Global Offensive, the AppID is 730.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Technical Questions -->
+            <section class="mb-12">
+                <h2 class="orbitron text-2xl text-purple-400 mb-6 flex items-center">
+                    <i class="fas fa-cogs mr-3"></i> Technical Questions
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(4)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>What is a Steam manifest file?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-4"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-4">
+                            <p class="text-slate-300">A Steam manifest file is a metadata file that contains information about a game's files, including:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>File names and paths</li>
+                                <li>File sizes and checksums</li>
+                                <li>Depot information</li>
+                                <li>Download locations</li>
+                                <li>Version information</li>
+                            </ul>
+                            <p class="text-slate-300 mt-3">These files are used by STeamtools and other tools to download and verify game files.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(5)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>What is the Lua generator for?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-5"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-5">
+                            <p class="text-slate-300">The Lua generator creates Lua scripts that can be used with SteamCMD to automate game downloads. These scripts:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>Automatically login to Steam (anonymous or with account)</li>
+                                <li>Set installation directory</li>
+                                <li>Download specific app or depot</li>
+                                <li>Handle validation and updates</li>
+                                <li>Provide progress tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(6)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Why do I need multi-source download?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-6"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-6">
+                            <p class="text-slate-300">Multi-source download provides redundancy and better download speeds by offering multiple download locations:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>If one server is down, you can use another</li>
+                                <li>Different geographical locations for better speeds</li>
+                                <li>Load balancing across multiple CDNs</li>
+                                <li>Fallback options for popular games</li>
+                            </ul>
+                            <p class="text-slate-300 mt-3">This ensures you can always access the manifests you need.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Security & Privacy -->
+            <section class="mb-12">
+                <h2 class="orbitron text-2xl text-green-400 mb-6 flex items-center">
+                    <i class="fas fa-shield-alt mr-3"></i> Security & Privacy
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(7)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Is my data safe?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-7"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-7">
+                            <p class="text-slate-300">Yes. We take privacy seriously:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>No personal data is collected</li>
+                                <li>All API requests are encrypted</li>
+                                <li>No logging of IP addresses or usage patterns</li>
+                                <li>Client-side processing when possible</li>
+                                <li>Regular security audits</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(8)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Why do you encode AppIDs?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-8"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-8">
+                            <p class="text-slate-300">We encode AppIDs for several reasons:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>Prevent scraping and automated abuse</li>
+                                <li>Add an extra layer of security</li>
+                                <li>Implement rate limiting through tokenization</li>
+                                <li>Protect our API endpoints from direct attacks</li>
+                                <li>Ensure fair usage for all users</li>
+                            </ul>
+                            <p class="text-slate-300 mt-3">The encoding is deterministic and can be decoded by our servers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(9)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Is this legal to use?</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-9"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-9">
+                            <p class="text-slate-300">Steam Manifest Hub is a tool for legitimate purposes:</p>
+                            <ul class="list-disc pl-5 text-slate-300 mt-2 space-y-1">
+                                <li>Game server administrators downloading dedicated servers</li>
+                                <li>Developers testing Steam integration</li>
+                                <li>Users backing up their legally owned games</li>
+                                <li>Educational purposes for understanding Steam's infrastructure</li>
+                            </ul>
+                            <p class="text-slate-300 mt-3"><strong>Disclaimer:</strong> We are not affiliated with Valve or Steam. Users must comply with Steam's Terms of Service and only download content they have rights to access.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Troubleshooting -->
+            <section>
+                <h2 class="orbitron text-2xl text-yellow-400 mb-6 flex items-center">
+                    <i class="fas fa-wrench mr-3"></i> Troubleshooting
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(10)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Manifest not found error</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-10"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-10">
+                            <p class="text-slate-300 mb-3">If you get a "manifest not found" error:</p>
+                            <ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                <li>Verify the AppID is correct</li>
+                                <li>Try the multi-source download option</li>
+                                <li>The game might be removed from Steam</li>
+                                <li>Check if it's a free demo or trial (different AppID)</li>
+                                <li>Contact us through Telegram for assistance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(11)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>Download not starting</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-11"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-11">
+                            <p class="text-slate-300 mb-3">If downloads aren't starting:</p>
+                            <ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                <li>Check your browser's popup blocker</li>
+                                <li>Try right-clicking and "Save link as"</li>
+                                <li>Disable any download managers temporarily</li>
+                                <li>Clear browser cache and cookies</li>
+                                <li>Try a different browser</li>
+                                <li>Use the multi-source download option</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question p-4 rounded-t-lg cursor-pointer" onclick="toggleFAQ(12)">
+                            <h3 class="orbitron text-lg flex items-center justify-between">
+                                <span>API not responding</span>
+                                <i class="fas fa-chevron-down transition-transform" id="icon-12"></i>
+                            </h3>
+                        </div>
+                        <div class="faq-answer p-4 rounded-b-lg hidden" id="answer-12">
+                            <p class="text-slate-300 mb-3">If our API isn't responding:</p>
+                            <ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                <li>Wait a few minutes and try again</li>
+                                <li>Check our Telegram for status updates</li>
+                                <li>The 8-second wait is intentional (security measure)</li>
+                                <li>Try using the backup API sources</li>
+                                <li>Your network might be blocking the requests</li>
+                                <li>Contact: <a href="https://t.me/nafisfuad1" class="text-blue-400">@nafisfuad1</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Section -->
+            <div class="mt-12 p-6 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-lg border border-blue-700/30">
+                <div class="text-center">
+                    <h3 class="orbitron text-xl mb-3">Still have questions?</h3>
+                    <p class="text-slate-300 mb-4">Contact us directly for support</p>
+                    <a href="https://t.me/nafisfuad1" 
+                       class="inline-flex items-center orbitron bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300">
+                        <i class="fab fa-telegram mr-2"></i> Message on Telegram
+                    </a>
+                    <p class="text-slate-400 text-sm mt-4">Response time: Usually within a few hours</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-400 text-sm">
+            <p>© 2025 Steam Manifest Hub | <a href="/" class="text-blue-400">Return to Home</a></p>
+            <p class="mt-1">Not affiliated with Valve or Steam</p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleFAQ(id) {
+            const answer = document.getElementById('answer-' + id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+        
+        // Add rotation class to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .rotate-180 {
+                transform: rotate(180deg);
+            }
+            .fa-chevron-down {
+                transition: transform 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

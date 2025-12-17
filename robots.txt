@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://steamtools.pages.dev/sitemap.xml
+Sitemap: https://manifesthub.uk/sitemap.xml
+
+# Crawl-delay for dynamic content
+Crawl-delay: 2
+
+# Special bots
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Block unwanted bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+# Important: Allow your manifest API
+User-agent: *
+Allow: /proxy
+Allow: /manifest/*
+
+# Block search queries from being indexed
+Disallow: /*?id=
+Disallow: /*?appid=
+Disallow: /*?q=

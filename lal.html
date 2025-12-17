@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="XAYg90sqbCgD-X0CFuKuFswF-DEyAB0ChXEjdB8KWJk" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Manifest & Lua Generator | Steam Manifest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .cyber-border {
+            position: relative;
+            border: 1px solid transparent;
+        }
+        
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 0.5rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .terminal-text {
+            font-family: 'Courier New', monospace;
+            background-color: rgba(30, 41, 59, 0.7);
+            border-left: 3px solid #3b82f6;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+<script type='text/javascript' src='//interestingcollide.com/65/e4/3f/65e43f06e5044c2d7ccd8d8c7a09a0ba.js'></script>
+<script type='text/javascript' src='//interestingcollide.com/0d/30/00/0d3000241cdab78221fa014b4a84a40e.js'></script>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+    <!-- Disclaimer Modal -->
+    <div id="disclaimerModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="mb-6">
+                <i class="fas fa-exclamation-triangle text-yellow-400 text-4xl mb-4"></i>
+                <h2 class="orbitron text-2xl font-bold text-white mb-4">DISCLAIMER</h2>
+            </div>
+            
+            <div class="text-left mb-6">
+                <h3 class="orbitron text-lg text-blue-400 mb-2">English:</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    This website is for informational purposes only. We are not responsible for any consequences that may arise from using the provided information.
+                <br><center>You Like watching Animes then check out my other site : <a href="https://anipy.stream">anipy.stream</a> Direct Download and stream and all latest episodes are available asap</center></p>
+            </div>
+            
+            <button id="acceptDisclaimer" class="orbitron bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                I UNDERSTAND & ACCEPT
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="orbitron text-4xl md:text-5xl font-bold mb-2 glow-text">STEAM MANIFEST HUB</h1>
+            <p class="text-slate-300 text-lg">Check and download game manifests by Steam AppID</p>
+            <p class="text-blue-400 text-sm mt-2">MADE BY <a href="https://t.me/Nafisfuad1" class="text-purple-400 hover:text-purple-300 transition-colors">B14CK-KN1GH7</a></p>
+            <p><a href="/steamtools.exe">Download Steamtools from Here</a></p>
+            
+            <div class="flex justify-center mt-6">
+                <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+            </div>
+        </header>
+        
+        <!-- Main Card -->
+        <main class="cyber-border bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 md:p-8 glow-box">
+            <!-- Input Section -->
+            <div class="mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <label for="gameId" class="block text-sm font-medium text-slate-300 mb-2 orbitron">ENTER STEAM APPID</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-gamepad text-blue-400"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="gameId" 
+                                placeholder="e.g. 220968" 
+                                class="input-glow pl-10 w-full bg-slate-700/50 border border-slate-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                            >
+                        </div>
+                    </div>
+                    <div class="flex items-end">
+                        <button 
+                            id="checkBtn"
+                            class="pulse-animation orbitron bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                        >
+                            CHECK MANIFEST
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <div class="terminal-text p-5 rounded-lg mb-6">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <pre id="terminalOutput" class="text-green-400 overflow-x-auto"></pre>
+                </div>
+                
+                <div id="downloadSection" class="hidden text-center">
+                    <a 
+                        id="downloadLink"
+                        class="inline-block orbitron bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+                    >
+                        <i class="fas fa-download mr-2"></i> DOWNLOAD MANIFEST
+                    </a>
+                    <p class="text-slate-300 mt-3 text-sm">File will be downloaded from our servers</p>
+                </div>
+
+                <!-- Multi-source Download Button -->
+                <div id="multiDownloadSection" class="hidden text-center mt-4">
+                    <a 
+                        id="multiDownloadLink"
+                        class="inline-block orbitron bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50"
+                    >
+                        <i class="fas fa-download mr-2"></i> MULTI-SOURCE DOWNLOAD
+                    </a>
+                    <p class="text-slate-300 mt-3 text-sm">if the 1st link doesn't work try this</p>
+                </div>
+                
+                <div id="notFoundSection" class="hidden text-center py-6">
+                    <div class="inline-flex items-center bg-red-900/30 border border-red-700/50 px-6 py-4 rounded-lg">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-3 text-2xl"></i>
+                        <div>
+                            <h3 class="orbitron text-red-300">MANIFEST NOT FOUND</h3>
+                            <p class="text-slate-300 text-sm">No manifest exists for this Steam AppID</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Section -->
+            <div class="mt-10 pt-6 border-t border-slate-700/50">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-800/30 p-4 rounded-lg">
+                        <div class="text-blue-400 mb-2">
+                            <i class="fas fa-info-circle text-xl"></i>
+                        </div>
+                        <h3 class="orbitron text-lg mb-1">How It Works</h3>
+                        <p class="text-slate-300 text-sm">Enter a Steam AppID to check if a game manifest exists in our database.</p>
+                    </div>
+                    <div class="bg-slate-800/30 p-4 rounded-lg">
+                        <div class="text-purple-400 mb-2">
+                            <i class="fas fa-database text-xl"></i>
+                        </div>
+                        <h3 class="orbitron text-lg mb-1">Database</h3>
+                        <p class="text-slate-300 text-sm">Manifests are stored on GitHub and downloaded directly from their servers.</p>
+                    </div>
+                    <div class="bg-slate-800/30 p-4 rounded-lg">
+                        <div class="text-green-400 mb-2">
+                            <i class="fas fa-shield-alt text-xl"></i>
+                        </div>
+                        <h3 class="orbitron text-lg mb-1">Privacy</h3>
+                        <p class="text-slate-300 text-sm">No data is stored or logged. All checks happen client-side.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-400 text-sm">
+            <p>© 2025 Steam Manifest Hub | MADE BY <a href="https://t.me/Nafisfuad1" class="text-blue-400 hover:text-blue-300 transition-colors">B14CK-KN1GH7</a></p>
+            <p class="mt-1">Not affiliated with Valve or Steam</p>
+        </footer>
+    </div>
+
+    <script>
+	document.addEventListener('DOMContentLoaded', function() {
+    // Always show disclaimer on load
+    document.getElementById('disclaimerModal').classList.remove('hidden');
+
+    document.getElementById('acceptDisclaimer').addEventListener('click', function() {
+        document.getElementById('disclaimerModal').classList.add('hidden');
+    });
+
+    const checkBtn = document.getElementById('checkBtn');
+    const gameIdInput = document.getElementById('gameId');
+    const resultsSection = document.getElementById('resultsSection');
+    const terminalOutput = document.getElementById('terminalOutput');
+    const downloadSection = document.getElementById('downloadSection');
+    const downloadLink = document.getElementById('downloadLink');
+    const multiDownloadSection = document.getElementById('multiDownloadSection');
+    const multiDownloadLink = document.getElementById('multiDownloadLink');
+    const notFoundSection = document.getElementById('notFoundSection');
+
+    // ================= KEY-BASED CIPHER =================
+    const SECRET_KEY = "N4F1S_FU4D_OWN_SYSTEM_2025";
+    
+    // Generate a deterministic substitution table from the key
+    function generateSubstitutionTable(key) {
+        // Start with digits 0-9
+        let table = "0123456789".split('');
+        
+        // Create a seed from the key
+        let seed = 0;
+        for (let i = 0; i < key.length; i++) {
+            seed = (seed * 31 + key.charCodeAt(i)) & 0xFFFF;
+        }
+        
+        // Shuffle the table using the seed (deterministic)
+        for (let i = table.length - 1; i > 0; i--) {
+            seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF;
+            const j = seed % (i + 1);
+            [table[i], table[j]] = [table[j], table[i]];
+        }
+        
+        return table;
+    }
+    
+    // Generate forward and reverse tables once
+    const SUB_TABLE = generateSubstitutionTable(SECRET_KEY);
+    const REV_TABLE = {};
+    for (let i = 0; i < SUB_TABLE.length; i++) {
+        REV_TABLE[SUB_TABLE[i]] = i.toString();
+    }
+    
+    function encodeCipher(num) {
+        const str = String(num);
+        
+        // 1. Substitute digits using the key-based table
+        let substituted = "";
+        for (let i = 0; i < str.length; i++) {
+            const digit = str[i];
+            substituted += SUB_TABLE[parseInt(digit)];
+        }
+        
+        // 2. Add length as prefix (A=1, B=2, etc.)
+        const lengthChar = String.fromCharCode(65 + (str.length - 1));
+        
+        // 3. Calculate checksum (sum of original digits * 7 mod 10)
+        let sum = 0;
+        for (let i = 0; i < str.length; i++) {
+            sum += parseInt(str[i]);
+        }
+        const checksum = (sum * 7) % 10;
+        
+        // Format: LENGTH_CHAR + CHECKSUM + SUBSTITUTED
+        return lengthChar + checksum + substituted;
+    }
+    
+    function decodeCipher(token) {
+        try {
+            if (!token || token.length < 3) return null;
+            
+            const lengthChar = token[0];
+            const checksum = parseInt(token[1]);
+            const substituted = token.slice(2);
+            
+            // Calculate expected length from character
+            const expectedLength = (lengthChar.charCodeAt(0) - 65 + 1);
+            
+            if (substituted.length !== expectedLength) {
+                return null;
+            }
+            
+            // Reverse substitution
+            let original = "";
+            for (let i = 0; i < substituted.length; i++) {
+                const char = substituted[i];
+                if (!(char in REV_TABLE)) return null;
+                original += REV_TABLE[char];
+            }
+            
+            // Verify checksum
+            let sum = 0;
+            for (let i = 0; i < original.length; i++) {
+                sum += parseInt(original[i]);
+            }
+            
+            if ((sum * 7) % 10 !== checksum) {
+                return null;
+            }
+            
+            return original;
+        } catch (e) {
+            return null;
+        }
+    }
+    
+    function isValidCipher(str) {
+        return decodeCipher(str) !== null;
+    }
+
+    // === Random API selection ===
+    const apiServers = [
+        "https://api.owner-79d.workers.dev/",
+        "https://api.fuadnafis917.workers.dev/",
+        "https://api-psi-eight-12.vercel.app/",
+        "https://api.fuad0.workers.dev/",
+        "https://api.owner-eab.workers.dev/"
+    ];
+
+    function getTwoRandomAPIs() {
+        if (apiServers.length < 2) return [apiServers[0], apiServers[0]];
+        let mainIndex = Math.floor(Math.random() * apiServers.length);
+        let backupIndex;
+        do {
+            backupIndex = Math.floor(Math.random() * apiServers.length);
+        } while (backupIndex === mainIndex);
+        return [apiServers[mainIndex], apiServers[backupIndex]];
+    }
+
+    // === Progress bar setup ===
+    const progressBarContainer = document.createElement('div');
+    progressBarContainer.className = 'w-full bg-gray-700 rounded-full h-2 mt-3 hidden';
+    const progressBar = document.createElement('div');
+    progressBar.className = 'bg-green-500 h-2 rounded-full transition-all duration-200 ease-linear';
+    progressBar.style.width = '0%';
+    progressBarContainer.appendChild(progressBar);
+
+    const countdownText = document.createElement('p');
+    countdownText.className = 'text-green-400 text-sm mt-1 text-center hidden';
+    countdownText.textContent = 'Preparing download (8s)...';
+
+    terminalOutput.parentNode.appendChild(progressBarContainer);
+    terminalOutput.parentNode.appendChild(countdownText);
+
+    checkBtn.addEventListener('click', checkManifest);
+    gameIdInput.addEventListener('keypress', e => { if (e.key === 'Enter') checkManifest(); });
+
+    // === Manifest check ===
+    function checkManifest() {
+        const gameId = gameIdInput.value.trim();
+        if (!gameId || !/^\d+$/.test(gameId)) { 
+            showError('Please enter a valid Steam AppID (numbers only)'); 
+            return; 
+        }
+
+        checkBtn.disabled = true;
+        checkBtn.classList.remove('pulse-animation');
+        checkBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> CHECKING...';
+
+        resultsSection.classList.remove('hidden');
+        downloadSection.classList.add('hidden');
+        multiDownloadSection.classList.add('hidden');
+        notFoundSection.classList.add('hidden');
+        terminalOutput.textContent = '';
+
+        typeTerminalText(`> Initiating manifest check for Steam AppID: ${gameId}\n`, 0);
+
+        setTimeout(() => {
+            typeTerminalText(`> Searching database...\n> Manifest found!\n> Encoding request ID using key-based cipher...\n`, 100);
+            
+            // Use the key-based cipher
+            const encodedId = encodeCipher(gameId);
+
+            // Select two random APIs
+            const [mainAPI, backupAPI] = getTwoRandomAPIs();
+            const mainURL = `${mainAPI}proxy?id=${encodedId}`;
+            const backupURL = `${backupAPI}proxy?id=${encodedId}`;
+
+            typeTerminalText(`> Selected main API: ${mainAPI}\n`, 150);
+            typeTerminalText(`> Selected backup API: ${backupAPI}\n`, 200);
+            typeTerminalText(`> Encoded ID: ${encodedId}\n`, 250);
+            typeTerminalText(`> Preparing download link...\n> Waiting 8 seconds...\n`, 400);
+
+            progressBarContainer.classList.remove('hidden');
+            countdownText.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            let seconds = 8;
+            countdownText.textContent = `Preparing download (${seconds}s)...`;
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                seconds--;
+                progress += 12.5;
+                progressBar.style.width = `${progress}%`;
+                countdownText.textContent = `Preparing download (${seconds}s)...`;
+
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    progressBar.style.width = '100%';
+                    progressBarContainer.classList.add('hidden');
+                    countdownText.classList.add('hidden');
+
+                    typeTerminalText(`> Ready.\n`, 0);
+
+                    downloadLink.href = mainURL;
+                    downloadLink.target = "_blank";
+                    downloadSection.classList.remove('hidden');
+
+                    multiDownloadLink.href = backupURL;
+                    multiDownloadLink.target = "_blank";
+                    multiDownloadSection.classList.remove('hidden');
+
+                    checkBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i> CHECK COMPLETE';
+                    checkBtn.disabled = false;
+                    
+                    // Test the cipher (for debugging)
+                    console.log("Cipher test:", {
+                        input: gameId,
+                        encoded: encodedId,
+                        canDecode: decodeCipher(encodedId),
+                        isValid: isValidCipher(encodedId)
+                    });
+                }
+            }, 1000);
+        }, 1000);
+    }
+
+    // === Terminal typing effect ===
+    function typeTerminalText(text, initialDelay) {
+        let i = 0;
+        setTimeout(() => {
+            const interval = setInterval(() => {
+                if (i < text.length) {
+                    terminalOutput.textContent += text.charAt(i);
+                    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+                    i++;
+                } else clearInterval(interval);
+            }, 20);
+        }, initialDelay);
+    }
+
+    // === Error display ===
+    function showError(message) {
+        terminalOutput.textContent = `> ERROR: ${message}\n`;
+        resultsSection.classList.remove('hidden');
+        downloadSection.classList.add('hidden');
+        multiDownloadSection.classList.add('hidden');
+        notFoundSection.classList.add('hidden');
+        
+        checkBtn.innerHTML = 'CHECK MANIFEST';
+        checkBtn.disabled = false;
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Steam Manifest Hub | Learn About Our Mission</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about Steam Manifest Hub's mission to provide free Steam manifest generation, Lua scripts, and multi-source downloads for the gaming community.">
+    <meta name="keywords" content="steam manifest about, steam tools mission, free steam manifests, gaming community tools, steamcmd resources, about b14ck-kn1ght7">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="B14CK-KN1GH7 (Nafis Fuad)">
+    <meta property="og:title" content="About Steam Manifest Hub | Our Mission & Vision">
+    <meta property="og:description" content="Discover the story behind Steam Manifest Hub - providing free tools for the gaming community since 2023.">
+    <meta property="og:url" content="https://steamtools.pages.dev/about/">
+    <meta property="og:image" content="https://steamtools.pages.dev/og-image-about.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Steam Manifest Hub">
+    <meta name="twitter:description" content="Free Steam manifest tools for gamers and developers.">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About Steam Manifest Hub",
+        "description": "Steam Manifest Hub provides free tools for generating Steam manifests and Lua scripts for game downloads",
+        "url": "https://steamtools.pages.dev/about/",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "Steam Manifest Hub",
+            "description": "Free Steam manifest generation tools",
+            "url": "https://steamtools.pages.dev",
+            "founder": {
+                "@type": "Person",
+                "name": "Nafis Fuad",
+                "url": "https://t.me/Nafisfuad1",
+                "sameAs": [
+                    "https://t.me/Nafisfuad1",
+                    "https://anipy.stream"
+                ]
+            },
+            "foundingDate": "2023",
+            "knowsAbout": ["Steam", "SteamCMD", "Game Development", "Web Development"],
+            "areaServed": "Worldwide"
+        }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-purple: #8b5cf6;
+            --dark-bg: #0f172a;
+            --darker-bg: #1e293b;
+            --light-text: #e2e8f0;
+            --accent-green: #10b981;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            color: var(--light-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--darker-bg), var(--darker-bg)) padding-box,
+                        linear-gradient(135deg, var(--primary-blue), var(--primary-purple)) border-box;
+        }
+        
+        .section-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, var(--primary-blue), transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .glow-effect {
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px var(--primary-blue),
+                            0 0 10px var(--primary-blue),
+                            0 0 15px var(--primary-blue);
+            }
+            to {
+                box-shadow: 0 0 10px var(--primary-purple),
+                            0 0 20px var(--primary-purple),
+                            0 0 30px var(--primary-purple);
+            }
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .hover-glow:hover {
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-gamepad text-white text-lg"></i>
+                        </div>
+                        <span class="orbitron text-xl font-bold gradient-text">STEAM MANIFEST HUB</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="/" class="text-slate-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="/about/" class="text-blue-400 bg-blue-900/20 px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-info-circle mr-2"></i>About
+                        </a>
+                        <a href="/faq/" class="text-slate-300 hover:text-purple-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-question-circle mr-2"></i>FAQ
+                        </a>
+                        <a href="/tools/" class="text-slate-300 hover:text-green-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-tools mr-2"></i>Tools
+                        </a>
+                        <a href="https://anipy.stream" target="_blank" class="text-slate-300 hover:text-pink-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-film mr-2"></i>Anime Streaming
+                        </a>
+                        <a href="https://t.me/Nafisfuad1" target="_blank" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-4 py-2 rounded-md text-sm font-medium orbitron transition-all">
+                            <i class="fab fa-telegram mr-2"></i>Contact
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" id="mobile-menu-button" class="text-slate-300 hover:text-white p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-slate-800/95 backdrop-blur-lg border-b border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="/" class="text-slate-300 hover:bg-slate-700/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+                    <i class="fas fa-home mr-3"></i>Home
+                </a>
+                <a href="/about/" class="bg-slate-700/50 text-blue-400 block px-3 py-2 rounded-md text-base font-medium">
+                    <i class="fas fa-info-circle mr-3"></i>About
+                </a>
+                <a href="/faq/" class="text-slate-300 hover:bg-slate-700/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+                    <i class="fas fa-question-circle mr-3"></i>FAQ
+                </a>
+                <a href="/tools/" class="text-slate-300 hover:bg-slate-700/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+                    <i class="fas fa-tools mr-3"></i>Tools
+                </a>
+                <a href="https://anipy.stream" target="_blank" class="text-slate-300 hover:bg-slate-700/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
+                    <i class="fas fa-film mr-3"></i>Anime Streaming
+                </a>
+                <a href="https://t.me/Nafisfuad1" target="_blank" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white block px-3 py-2 rounded-md text-base font-medium orbitron mt-4">
+                    <i class="fab fa-telegram mr-3"></i>Contact on Telegram
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-transparent"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="orbitron text-5xl md:text-6xl font-bold mb-6">
+                    <span class="gradient-text">ABOUT STEAM</span>
+                    <br>
+                    <span class="text-gradient">MANIFEST HUB</span>
+                </h1>
+                
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    We're on a mission to provide free, accessible tools for gamers, developers, and server administrators 
+                    to work with Steam's ecosystem. Born from a passion for gaming and technology.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="/" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-lg transition-all transform hover:scale-105 orbitron">
+                        <i class="fas fa-rocket mr-2"></i> Start Using Tools
+                    </a>
+                    <a href="#mission" class="px-8 py-3 bg-slate-700/50 hover:bg-slate-700 border border-slate-600 text-slate-300 font-bold rounded-lg transition-all orbitron">
+                        <i class="fas fa-compass mr-2"></i> Our Mission
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <!-- Mission Card -->
+                <div class="section-card p-8">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye text-2xl text-white"></i>
+                    </div>
+                    <h2 class="orbitron text-3xl font-bold mb-4 text-blue-400">Our Mission</h2>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        To democratize access to Steam's infrastructure by providing free, reliable tools for manifest generation, 
+                        Lua script creation, and game file management. We believe that game development and server administration 
+                        should be accessible to everyone.
+                    </p>
+                    <ul class="space-y-3 mt-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
+                            <span class="text-slate-300">Provide 100% free tools with no hidden costs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
+                            <span class="text-slate-300">Maintain transparency in all operations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
+                            <span class="text-slate-300">Protect user privacy and data</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Vision Card -->
+                <div class="section-card p-8">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye text-2xl text-white"></i>
+                    </div>
+                    <h2 class="orbitron text-3xl font-bold mb-4 text-purple-400">Our Vision</h2>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        To become the go-to platform for all Steam-related development tools, creating a vibrant community 
+                        of developers, gamers, and server admins who collaborate and innovate together.
+                    </p>
+                    <div class="mt-6">
+                        <h4 class="orbitron text-lg text-slate-200 mb-3">Future Goals:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-900/30 text-blue-300 rounded-full text-sm">Steam API Wrapper</span>
+                            <span class="px-3 py-1 bg-purple-900/30 text-purple-300 rounded-full text-sm">Community Forums</span>
+                            <span class="px-3 py-1 bg-green-900/30 text-green-300 rounded-full text-sm">Mobile Apps</span>
+                            <span class="px-3 py-1 bg-yellow-900/30 text-yellow-300 rounded-full text-sm">Documentation Hub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+                <div class="stats-card p-6 rounded-xl text-center">
+                    <div class="orbitron text-4xl font-bold text-blue-400 mb-2">10K+</div>
+                    <div class="text-slate-300">Manifests Generated</div>
+                </div>
+                <div class="stats-card p-6 rounded-xl text-center">
+                    <div class="orbitron text-4xl font-bold text-purple-400 mb-2">24/7</div>
+                    <div class="text-slate-300">Uptime</div>
+                </div>
+                <div class="stats-card p-6 rounded-xl text-center">
+                    <div class="orbitron text-4xl font-bold text-green-400 mb-2">100%</div>
+                    <div class="text-slate-300">Free Service</div>
+                </div>
+                <div class="stats-card p-6 rounded-xl text-center">
+                    <div class="orbitron text-4xl font-bold text-pink-400 mb-2">50+</div>
+                    <div class="text-slate-300">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="orbitron text-4xl font-bold mb-4">
+                    <span class="gradient-text">Our Journey</span>
+                </h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                    From a simple idea to a comprehensive platform serving thousands of users worldwide
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-12">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item">
+                        <div class="section-card p-6 ml-4">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="orbitron text-xl font-bold text-blue-400">The Beginning</h3>
+                                <span class="px-3 py-1 bg-blue-900/30 text-blue-300 rounded-full text-sm orbitron">2023</span>
+                            </div>
+                            <p class="text-slate-300">
+                                Started as a personal project to solve SteamCMD manifest issues. Created the first version 
+                                of the manifest generator for personal use and shared it with friends.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item">
+                        <div class="section-card p-6 ml-4">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="orbitron text-xl font-bold text-purple-400">First Public Release</h3>
+                                <span class="px-3 py-1 bg-purple-900/30 text-purple-300 rounded-full text-sm orbitron">Early 2024</span>
+                            </div>
+                            <p class="text-slate-300">
+                                Launched the first public version on Cloudflare Pages. Added multi-source download support 
+                                and basic Lua generation features. Started gathering community feedback.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item">
+                        <div class="section-card p-6 ml-4">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="orbitron text-xl font-bold text-green-400">Major Update</h3>
+                                <span class="px-3 py-1 bg-green-900/30 text-green-300 rounded-full text-sm orbitron">Mid 2024</span>
+                            </div>
+                            <p class="text-slate-300">
+                                Implemented the cipher encoding system for API security. Added multiple API endpoints for 
+                                redundancy. Expanded the manifest database significantly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item">
+                        <div class="section-card p-6 ml-4">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="orbitron text-xl font-bold text-yellow-400">Current Phase</h3>
+                                <span class="px-3 py-1 bg-yellow-900/30 text-yellow-300 rounded-full text-sm orbitron">2025</span>
+                            </div>
+                            <p class="text-slate-300">
+                                Serving thousands of users monthly. Continuously improving security, performance, and 
+                                feature set. Working on community features and expanded documentation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="orbitron text-4xl font-bold mb-4">
+                    <span class="gradient-text">Behind the Project</span>
+                </h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                    Meet the developer behind Steam Manifest Hub
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="section-card p-8">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <!-- Founder Avatar -->
+                        <div class="flex-shrink-0">
+                            <div class="w-48 h-48 gradient-border rounded-full overflow-hidden p-1 glow-effect">
+                                <div class="w-full h-full bg-slate-800 rounded-full flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="orbitron text-5xl mb-2">B14CK</div>
+                                        <div class="orbitron text-3xl text-blue-400">KN1GH7</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Founder Info -->
+                        <div class="flex-1">
+                            <h3 class="orbitron text-3xl font-bold mb-3">Nafis Fuad</h3>
+                            <p class="text-purple-400 orbitron mb-4">Founder & Lead Developer</p>
+                            
+                            <p class="text-slate-300 mb-6 leading-relaxed">
+                                A passionate developer with expertise in web technologies, game development, and system 
+                                architecture. Started Steam Manifest Hub to solve real problems faced by the gaming 
+                                community and server administrators.
+                            </p>
+                            
+                            <div class="mb-6">
+                                <h4 class="orbitron text-lg text-slate-200 mb-3">Skills & Expertise:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-blue-900/30 text-blue-300 rounded-full text-sm">Web Development</span>
+                                    <span class="px-3 py-1 bg-purple-900/30 text-purple-300 rounded-full text-sm">Cloudflare Workers</span>
+                                    <span class="px-3 py-1 bg-green-900/30 text-green-300 rounded-full text-sm">Steam API</span>
+                                    <span class="px-3 py-1 bg-yellow-900/30 text-yellow-300 rounded-full text-sm">System Architecture</span>
+                                    <span class="px-3 py-1 bg-pink-900/30 text-pink-300 rounded-full text-sm">UI/UX Design</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <a href="https://t.me/Nafisfuad1" target="_blank" 
+                                   class="flex items-center text-slate-300 hover:text-blue-400 transition-colors">
+                                    <i class="fab fa-telegram text-xl mr-2"></i>
+                                    <span>Telegram</span>
+                                </a>
+                                <a href="https://anipy.stream" target="_blank"
+                                   class="flex items-center text-slate-300 hover:text-pink-400 transition-colors">
+                                    <i class="fas fa-film mr-2"></i>
+                                    <span>Anime Streaming</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Philosophy -->
+                <div class="mt-8 section-card p-8">
+                    <h3 class="orbitron text-2xl font-bold mb-4 text-center text-green-400">Development Philosophy</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-lock text-2xl text-white"></i>
+                            </div>
+                            <h4 class="orbitron text-lg font-bold mt-4 mb-2">Security First</h4>
+                            <p class="text-slate-300 text-sm">All data is encrypted, no logs are kept, and privacy is paramount.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-bolt text-2xl text-white"></i>
+                            </div>
+                            <h4 class="orbitron text-lg font-bold mt-4 mb-2">Performance Focused</h4>
+                            <p class="text-slate-300 text-sm">Optimized for speed with global CDN distribution and efficient caching.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-heart text-2xl text-white"></i>
+                            </div>
+                            <h4 class="orbitron text-lg font-bold mt-4 mb-2">Community Driven</h4>
+                            <p class="text-slate-300 text-sm">Features are added based on user feedback and community needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="orbitron text-4xl font-bold mb-4">
+                    <span class="gradient-text">Technology Stack</span>
+                </h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                    Built with modern technologies for reliability and performance
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Tech Item 1 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-blue-400 text-4xl mb-4">
+                        <i class="fab fa-cloudflare"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">Cloudflare</h4>
+                    <p class="text-slate-400 text-sm mt-2">Workers & Pages</p>
+                </div>
+
+                <!-- Tech Item 2 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-yellow-400 text-4xl mb-4">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">JavaScript</h4>
+                    <p class="text-slate-400 text-sm mt-2">ES6+ Modern JS</p>
+                </div>
+
+                <!-- Tech Item 3 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-green-400 text-4xl mb-4">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">Node.js</h4>
+                    <p class="text-slate-400 text-sm mt-2">Backend Processing</p>
+                </div>
+
+                <!-- Tech Item 4 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-purple-400 text-4xl mb-4">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">HTML5</h4>
+                    <p class="text-slate-400 text-sm mt-2">Semantic Markup</p>
+                </div>
+
+                <!-- Tech Item 5 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-pink-400 text-4xl mb-4">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">CSS3</h4>
+                    <p class="text-slate-400 text-sm mt-2">Tailwind & Custom</p>
+                </div>
+
+                <!-- Tech Item 6 -->
+                <div class="section-card p-6 text-center hover-glow">
+                    <div class="text-red-400 text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="orbitron font-bold">Security</h4>
+                    <p class="text-slate-400 text-sm mt-2">Custom Cipher</p>
+                </div>
+            </div>
+
+            <!-- Infrastructure Note -->
+            <div class="mt-12 max-w-3xl mx-auto text-center">
+                <p class="text-slate-300">
+                    <i class="fas fa-server text-blue-400 mr-2"></i>
+                    Infrastructure spans multiple providers including Cloudflare Workers, Vercel, and Fly.io 
+                    for maximum redundancy and global coverage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="orbitron text-4xl font-bold mb-4">
+                    <span class="gradient-text">Our Core Values</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div class="section-card p-8">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto">
+                            <i class="fas fa-unlock-alt text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold text-center mb-4 text-blue-400">Accessibility</h3>
+                    <p class="text-slate-300 text-center">
+                        We believe powerful tools should be available to everyone, regardless of technical skill level 
+                        or financial resources. That's why everything we create is completely free and open to use.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="section-card p-8">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto">
+                            <i class="fas fa-user-shield text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold text-center mb-4 text-purple-400">Privacy</h3>
+                    <p class="text-slate-300 text-center">
+                        Your data belongs to you. We don't track, log, or sell any user information. All requests are 
+                        processed anonymously and no personal data is ever stored on our servers.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="section-card p-8">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto">
+                            <i class="fas fa-tools text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold text-center mb-4 text-green-400">Innovation</h3>
+                    <p class="text-slate-300 text-center">
+                        We continuously improve our tools based on community feedback. From the cipher encoding system 
+                        to multi-source downloads, innovation drives every feature we add.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="
+                background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.3) 1px, transparent 0);
+                background-size: 40px 40px;
+            "></div>
+        </div>
+        
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="orbitron text-4xl md:text-5xl font-bold mb-6">
+                Ready to Get Started?
+            </h2>
+            
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Join thousands of developers, gamers, and server administrators who trust Steam Manifest Hub 
+                for their Steam-related tools and resources.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="/" class="group px-10 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-xl transition-all transform hover:scale-105 orbitron text-lg shadow-lg hover:shadow-xl">
+                    <i class="fas fa-play-circle mr-3 group-hover:animate-pulse"></i>
+                    Start Using Tools Now
+                </a>
+                
+                <a href="https://t.me/Nafisfuad1" target="_blank" 
+                   class="px-10 py-4 bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 hover:border-blue-500 text-slate-300 font-bold rounded-xl transition-all orbitron text-lg">
+                    <i class="fab fa-telegram mr-3"></i>
+                    Get Support
+                </a>
+            </div>
+            
+            <p class="text-slate-400 mt-8 text-sm">
+                Have questions? Check our <a href="/faq/" class="text-blue-400 hover:text-blue-300">FAQ page</a> or 
+                <a href="https://t.me/Nafisfuad1" target="_blank" class="text-purple-400 hover:text-purple-300">contact us directly</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <a href="/" class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-gamepad text-white text-lg"></i>
+                        </div>
+                        <span class="orbitron text-xl font-bold gradient-text">STEAM MANIFEST HUB</span>
+                    </a>
+                    <p class="text-slate-400 mb-6 max-w-md">
+                        Free, privacy-focused tools for Steam manifest generation, Lua scripts, and game file management. 
+                        Serving the gaming community since 2023.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://t.me/Nafisfuad1" target="_blank" 
+                           class="w-10 h-10 bg-slate-800 hover:bg-blue-900 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://anipy.stream" target="_blank"
+                           class="w-10 h-10 bg-slate-800 hover:bg-pink-900 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+                            <i class="fas fa-film"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="orbitron text-lg font-bold mb-4 text-blue-400">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-slate-400 hover:text-blue-400 transition-colors">Home</a></li>
+                        <li><a href="/about/" class="text-blue-400">About Us</a></li>
+                        <li><a href="/faq/" class="text-slate-400 hover:text-purple-400 transition-colors">FAQ</a></li>
+                        <li><a href="/tools/" class="text-slate-400 hover:text-green-400 transition-colors">Tools</a></li>
+                        <li><a href="/privacy/" class="text-slate-400 hover:text-yellow-400 transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="orbitron text-lg font-bold mb-4 text-purple-400">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/docs/" class="text-slate-400 hover:text-blue-400 transition-colors">Documentation</a></li>
+                        <li><a href="/api/" class="text-slate-400 hover:text-purple-400 transition-colors">API Reference</a></li>
+                        <li><a href="/status/" class="text-slate-400 hover:text-green-400 transition-colors">Service Status</a></li>
+                        <li><a href="/blog/" class="text-slate-400 hover:text-pink-400 transition-colors">Blog</a></li>
+                        <li><a href="/contact/" class="text-slate-400 hover:text-yellow-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="mt-12 pt-8 border-t border-slate-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-slate-500 text-sm">
+                        © 2023-2025 Steam Manifest Hub. All rights reserved.
+                        <span class="block md:inline mt-2 md:mt-0 md:ml-4">
+                            Not affiliated with Valve Corporation or Steam.
+                        </span>
+                    </p>
+                    
+                    <div class="mt-4 md:mt-0">
+                        <a href="#top" class="text-slate-500 hover:text-blue-400 transition-colors text-sm">
+                            <i class="fas fa-arrow-up mr-2"></i>Back to top
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Attribution -->
+                <div class="mt-6 text-center">
+                    <p class="text-slate-600 text-xs">
+                        Made with <i class="fas fa-heart text-red-500 mx-1"></i> by 
+                        <a href="https://t.me/Nafisfuad1" target="_blank" class="text-blue-400 hover:text-blue-300">B14CK-KN1GH7</a>
+                        | Powered by Cloudflare
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-button');
+            
+            if (!menu.contains(event.target) && !button.contains(event.target) && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation to timeline items on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+
+        // Observe section cards
+        document.querySelectorAll('.section-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transitionDelay = `${index * 0.1}s`;
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Add current year to footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('footer p.text-slate-500');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2025', new Date().getFullYear());
+            }
+            
+            // Add active class to current page in nav
+            const currentPage = window.location.pathname;
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('bg-blue-900/20', 'text-blue-400');
+                    link.classList.remove('text-slate-300', 'hover:text-blue-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
