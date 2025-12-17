@@ -6,17 +6,10 @@
     
     <!-- Main Pages -->
     <url>
-        <loc>https://steamtools.pages.dev</loc>
+        <loc>https://steam-manifesthub.netlify.app/</loc>
         <lastmod>2025-12-17</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
-    </url>
-
-    <url>
-        <loc>https://manifesthub.uk</loc>
-        <lastmod>2025-12-17</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
+    </url>>
 
 </urlset>
